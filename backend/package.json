@@ -1,0 +1,22 @@
+{
+  "name": "smartkot-backend",
+  "version": "1.0.0",
+  "description": "SmartKot video streaming backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "cors": "^2.8.5",
+    "drizzle-kit": "^0.31.5",
+    "drizzle-orm": "^0.44.7",
+    "express": "^4.18.2",
+    "fluent-ffmpeg": "^2.1.2",
+    "pg": "^8.16.3",
+    "ws": "^8.18.3"
+  }
+}

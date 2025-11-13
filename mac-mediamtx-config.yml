@@ -1,0 +1,37 @@
+###############################################
+# SmartKot Camera Relay Configuration
+# For Mac: Save this file as ~/mediamtx.yml
+# For Homebrew service: Copy to /usr/local/etc/mediamtx/mediamtx.yml
+###############################################
+
+# General settings
+logLevel: info
+logDestinations: [stdout]
+logFile: mediamtx.log
+
+# API settings
+api: yes
+apiAddress: :9997
+
+# Metrics
+metrics: yes
+metricsAddress: :9998
+
+# Paths configuration
+paths:
+  # Court 1 Camera - Uniview IPC2124LE-ADF28KMC-WL
+  court01:
+    source: 'rtsp://admin:SmartKOT&2025@192.168.3.101:554/Streaming/Channels/101'
+    sourceProtocol: rtsp
+    sourceOnDemand: no
+    runOnReady: /usr/local/bin/ffmpeg -re -rtsp_transport tcp -i 'rtsp://admin:SmartKOT&2025@192.168.3.101:554/Streaming/Channels/101' -c:v copy -c:a aac -f flv rtmp://146.190.230.202:5000/live/court01
+    runOnReadyRestart: yes
+
+  # Add more cameras below by copying the court01 block
+  # Uncomment and modify for Court 2:
+  # court02:
+  #   source: 'rtsp://admin:SmartKOT&2025@192.168.3.102:554/Streaming/Channels/101'
+  #   sourceProtocol: rtsp
+  #   sourceOnDemand: no
+  #   runOnReady: /usr/local/bin/ffmpeg -re -rtsp_transport tcp -i 'rtsp://admin:SmartKOT&2025@192.168.3.102:554/Streaming/Channels/101' -c:v copy -c:a aac -f flv rtmp://146.190.230.202:5000/live/court02
+  #   runOnReadyRestart: yes
